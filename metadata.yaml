@@ -1,0 +1,9 @@
+name: astrbot_plugin_image_tracer
+display_name: 图片溯源
+desc: 发送图片后使用 #搜图 命令，通过 IQDB 溯源并在 Danbooru 获取画师/角色/作品信息。
+version: v0.2.1
+author: TendoKei_521
+repo: https://github.com/tendokei521/AstrbotPlugin/tree/main/astrbot_plugin_image_tracer
+support_platforms:
+  - aiocqhttp
+priority: 0

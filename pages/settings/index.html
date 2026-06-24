@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图片溯源配置</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 头部 -->
+    <header class="header">
+      <div class="header-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </div>
+      <div>
+        <h1>图片溯源</h1>
+        <p class="header-sub">通过 IQDB 溯源并在 Danbooru 获取画师/角色/作品信息</p>
+      </div>
+    </header>
+
+    <!-- 加载 / 错误 -->
+    <div id="loading" class="loading-box">正在加载配置...</div>
+    <div id="error" class="error-box" style="display:none"></div>
+
+    <!-- 主表单 -->
+    <div id="mainForm" style="display:none">
+
+      <!-- 卡片1：交互设置 -->
+      <section class="card">
+        <h2 class="card-title">交互设置</h2>
+        <p class="card-desc">控制插件的触发方式</p>
+        <div class="toggle-row">
+          <div class="toggle-label">
+            <span class="toggle-name">启用指令解析</span>
+            <span class="toggle-hint">开启后可通过 #搜图 命令触发图片溯源</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="enableCommandParse" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="toggle-row">
+          <div class="toggle-label">
+            <span class="toggle-name">启用引用解析</span>
+            <span class="toggle-hint">开启后回复图片消息时自动搜图（优先级：本消息图片 > 引用消息）</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="enableReplyParse" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 卡片2：代理设置 -->
+      <section class="card">
+        <h2 class="card-title">代理设置</h2>
+        <p class="card-desc">配置本地代理地址，用于访问 IQDB 和 Danbooru</p>
+        <div class="form-row">
+          <div class="form-group form-group-inline">
+            <label class="form-label" for="proxyAddress">本地代理 IP + 端口</label>
+            <input type="text" id="proxyAddress" class="input-inline" placeholder="http://127.0.0.1:7897">
+          </div>
+        </div>
+      </section>
+
+      <!-- 卡片3：启用的群 -->
+      <section class="card">
+        <div class="card-title-row">
+          <div>
+            <h2 class="card-title">启用的群</h2>
+            <p class="card-desc">配置哪些群启用图片溯源功能</p>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="collapse-toggle" id="collapseBtn" title="折叠/展开">
+              <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <button id="refreshBtn" class="btn btn-outline" title="重新获取群列表">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+              </svg>
+              刷新列表
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">全局模式</label>
+          <select id="groupMode" class="select-native">
+            <option value="all">全部开启 — 所有群默认启用</option>
+            <option value="partial">部分 — 仅勾选的群启用</option>
+            <option value="none">全部关闭 — 所有群不启用</option>
+          </select>
+        </div>
+
+        <div class="group-list-container" id="groupListContainer">
+          <div class="group-list-header">
+            <span class="col-index">#</span>
+            <span class="col-info">群信息</span>
+            <span class="col-toggle">启用</span>
+          </div>
+          <div class="group-list-body" id="groupList">
+            <div class="group-empty">暂无群数据，请点击"刷新列表"获取</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 保存按钮 -->
+      <div class="save-bar">
+        <span id="saveStatus" class="save-status"></span>
+        <button id="saveBtn" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+          </svg>
+          保存配置
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/api/plugin/page/bridge-sdk.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
